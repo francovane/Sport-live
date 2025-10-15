@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Sports Live</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>🏅 School Sports Live</h1>
+    <p>Real-time scores, medals, and records — all in one place!</p>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="events.html">Live Score</a>
+    <a href="medals.html">Medal Tally</a>
+    <a href="records.html">Records</a>
+    <a href="registration.html">Registration</a>
+    <a href="admin.html">Admin</a>
+  </nav>
+
+  <main>
+    <section class="intro">
+      <h2>Welcome!</h2>
+      <p>Follow your school's sports events live — see scores, track medals, and celebrate champions in real time.</p>
+    </section>
+
+    <section class="highlights">
+      <div class="card">
+        <h3>⚽ Live Events</h3>
+        <p>Check ongoing matches and current scores.</p>
+        <a href="events.html" class="btn">View Now</a>
+      </div>
+
+      <div class="card">
+        <h3>🥇 Medal Standings</h3>
+        <p>See which teams are leading in the medal tally.</p>
+        <a href="medals.html" class="btn">See Medals</a>
+      </div>
+
+      <div class="card">
+        <h3>🏃‍♂️ Records</h3>
+        <p>View best times and records for each sport.</p>
+        <a href="records.html" class="btn">View Records</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 School Sports Live | Powered by Franco</p>
+  </footer>
+  <script>
+  // Check if user is logged in (basic localStorage method)
+  if (!localStorage.getItem("loggedInUser")) {
+    window.location.href = "login.html"; // redirect to login if not logged in
+  }
+
+  // Logout button
+  const logoutBtn = document.getElementById("logoutBtn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "login.html";
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | School Sports Live</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>🏅 School Sports Live</h1>
+    <p>Login to Continue</p>
+  </header>
+
+  <main>
+    <form id="loginForm" class="login-form">
+      <h2>Login</h2>
+
+      <label for="username">Username</label>
+      <input type="text" id="username" required placeholder="Enter username">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required placeholder="Enter password">
+
+      <button type="submit">Login</button>
+
+      <p id="loginError" class="error hidden">❌ Invalid username or password</p>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 School Sports Live | Powered by Franco</p>
+  </footer>
+
+  <script>
+  // Simple username login (temporary version)
+  const form = document.getElementById('loginForm');
+  const errorMsg = document.getElementById('loginError');
+
+  // You can list multiple usernames here later
+  const allowedUsers = {
+    admin: "1234"
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    if (allowedUsers[username] && allowedUsers[username] === password) {
+  localStorage.setItem("loggedInUser", username); // ✅ Save session
+  window.location.href = "index.html";
+} else {
+  errorMsg.classList.remove('hidden');
+}
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | School Sports Live</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🏆 Admin Dashboard</h1>
+    <p>Manage Scores, Medals, and Participants</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="events.html">Live Score</a>
+    <a href="medals.html">Medal Tally</a>
+    <a href="records.html">Records</a>
+    <a href="registration.html">Registration</a>
+    <a href="admin.html" class="active">Admin</a>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Participant Registrations</h2>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Class</th>
+            <th>House</th>
+            <th>Event</th>
+          </tr>
+        </thead>
+        <tbody id="registrationList"></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Update Scores</h2>
+      <form id="scoreForm" class="admin-form">
+        <label for="event">Event:</label>
+        <input type="text" id="event" placeholder="e.g. 100m Sprint" required>
+
+        <label for="winner">Winner (Name):</label>
+        <input type="text" id="winner" required>
+
+        <label for="house">House:</label>
+        <select id="house" required>
+          <option value="">Select House</option>
+          <option value="Red">Red</option>
+          <option value="Blue">Blue</option>
+          <option value="Yellow">Yellow</option>
+          <option value="Green">Green</option>
+        </select>
+
+        <button type="submit">Save Score</button>
+      </form>
+
+      <div id="adminMessage" class="hidden">
+        <p>✅ Score updated successfully!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 School Sports Live | Admin Panel</p>
+  </footer>
+
+  <!-- ✅ Load Firebase data -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC-mPJz6nDtqHSp-jLwLkLQOa6SJEozVqY",
+      authDomain: "school-sports-live.firebaseapp.com",
+      databaseURL: "https://school-sports-live-default-rtdb.firebaseio.com",
+      projectId: "school-sports-live",
+      storageBucket: "school-sports-live.firebasestorage.app",
+      messagingSenderId: "1001985343107",
+      appId: "1:1001985343107:web:d3392e00a6dccb35b7a5b6"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const registrationList = document.getElementById('registrationList');
+
+    // ✅ Listen for live updates
+    onValue(ref(db, 'registrations'), (snapshot) => {
+      registrationList.innerHTML = '';
+      snapshot.forEach((child) => {
+        const data = child.val();
+        const row = `
+          <tr>
+            <td>${data.name}</td>
+            <td>${data.studentClass}</td>
+            <td>${data.house}</td>
+            <td>${data.event}</td>
+          </tr>`;
+        registrationList.innerHTML += row;
+      });
+    });
+  </script>
+</body>
+</html>
